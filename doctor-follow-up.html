@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Follow Up - Myasthenia Gravis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bellRing {
+            0%,100% { transform: rotate(0deg); }
+            15%     { transform: rotate(15deg); }
+            30%     { transform: rotate(-12deg); }
+            45%     { transform: rotate(10deg); }
+            60%     { transform: rotate(-8deg); }
+        }
+        @keyframes pulse-dot {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.4); }
+        }
+
+        body.patient-home-body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 50%, #f0f7ff 100%);
+        }
+
+        /* ── Premium Header ── */
+        .navbar {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 12px 60px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .custom-logo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .logo-text { font-size: 18px; font-weight: 800; color: #1e293b; letter-spacing: -0.5px; }
+
+        /* ── Premium Header Right ── */
+        .patient-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-home-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+        .nav-home-link:hover { background: #f1f5f9; color: #2563eb; }
+
+        .btn-logout-nav {
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff !important;
+            background: #2563eb;
+            padding: 8px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .btn-logout-nav:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
+
+        .nav-bell-btn, .nav-avatar-btn {
+            position: relative;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .nav-bell-btn {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid rgba(0,0,0,0.06);
+            color: #64748b;
+            font-size: 17px;
+        }
+        .nav-bell-btn:hover { background: #fff; color: #2563eb; transform: translateY(-2px); }
+        .nav-bell-btn:hover i { animation: bellRing 0.6s ease; }
+
+        .bell-dot {
+            position: absolute;
+            top: 7px; right: 7px;
+            width: 9px; height: 9px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            animation: pulse-dot 2s infinite;
+        }
+
+        .nav-avatar-btn {
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            color: white;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+        }
+        .nav-avatar-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,0.35); }
+
+        /* ── Main Layout ── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            animation: floatUp 0.6s ease forwards;
+        }
+
+        .page-header h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            background: linear-gradient(135deg, #0f172a 30%, #2563eb);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+        .page-header p { font-size: 18px; color: #64748b; }
+
+        .search-bar-container {
+            position: relative;
+            max-width: 600px;
+            margin: 40px 0 60px;
+        }
+        .search-bar-container i {
+            position: absolute;
+            left: 20px; top: 50%; transform: translateY(-50%);
+            color: #94a3b8; font-size: 18px;
+        }
+        .search-bar-container input {
+            width: 100%;
+            padding: 18px 24px 18px 56px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.9);
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+        .search-bar-container input:focus {
+            background: #fff;
+            border-color: #3b82f6;
+            box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            justify-content: center;
+        }
+
+        .doc-card {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px 32px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* ... previous styles omitted for brevity in instruction but I will include them in full replacement ... */
+        .doc-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+            transform-origin: left;
+        }
+        .doc-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 40px 80px rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+        .doc-card:hover::before { transform: scaleX(1); }
+
+        .doc-avatar-wrap {
+            position: relative;
+            margin-bottom: 28px;
+        }
+        .doc-avatar-circle {
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #2563eb; font-size: 44px;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: transform 0.5s ease;
+        }
+        .doc-card:hover .doc-avatar-circle { transform: scale(1.05) rotate(5deg); }
+        
+        .verify-badge {
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 28px; height: 28px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .doc-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            width: 100%;
+            text-align: center;
+        }
+        .doc-specialty {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2563eb;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .doc-schedule {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            min-height: 44px;
+        }
+
+        .doc-phone {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: #1e293b; font-weight: 700; font-size: 15px;
+            text-decoration: none; margin-bottom: 32px;
+            padding: 12px 24px; background: #fff; border-radius: 12px;
+            border: 1.5px solid #f1f5f9;
+            transition: all 0.3s;
+        }
+        .doc-phone:hover {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+            transform: scale(1.05);
+        }
+        .doc-phone i { color: #2563eb; }
+
+        .btn-appointment {
+            display: block;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff !important;
+            padding: 18px;
+            border-radius: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 15px;
+        }
+        .btn-appointment:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+        }
+    </style>
+</head>
+<body class="patient-home-body">
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="MG Logo" class="custom-logo">
+            <span class="logo-text">Myasthenia Gravis</span>
+        </div>
+        <nav class="patient-nav-right">
+            <a href="patient-home.html" class="nav-home-link">Home</a>
+            <a href="index.html" class="btn-logout-nav">Logout</a>
+
+            <a href="#" class="nav-bell-btn" onclick="toggleMessages(event)">
+                <i class="fa-solid fa-bell"></i>
+                <span class="bell-dot"></span>
+            </a>
+
+            <a href="settings.html" class="nav-avatar-btn">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Doctor Follow-Up</h1>
+            <p>Connect with our team of Myasthenia Gravis specialists for your follow-up care</p>
+        </div>
+
+        <div class="search-bar-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search by doctor's name or specialization">
+        </div>
+
+        <div class="doctors-grid">
+            
+            <!-- Dr. Mohamed Awad Arab -->
+            <div class="doc-card">
+                <div class="doc-avatar-wrap">
+                    <div class="doc-avatar-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="verify-badge"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h3 class="doc-name">Dr. Mohamed Awad Arab</h3>
+                <span class="doc-specialty">Consultant of Neurosurgery</span>
+                <p class="doc-schedule">Daily from 3 PM to 7 PM, except Friday</p>
+                <a href="tel:01153787836" class="doc-phone"><i class="fa-solid fa-phone"></i> 01153787836</a>
+                <button class="btn-appointment">Make an Appointment</button>
+            </div>
+
+            <!-- Dr. Mahmoud Ramadan -->
+            <div class="doc-card">
+                <div class="doc-avatar-wrap">
+                    <div class="doc-avatar-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="verify-badge"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h3 class="doc-name">Dr. Mahmoud Ramadan</h3>
+                <span class="doc-specialty">Consultant of Neurosurgery</span>
+                <p class="doc-schedule">Sunday, Tuesday, Thursday from 3 PM to 7 PM</p>
+                <a href="tel:01153787836" class="doc-phone"><i class="fa-solid fa-phone"></i> 01153787836</a>
+                <button class="btn-appointment">Make an Appointment</button>
+            </div>
+
+            <!-- Dr. Mohamed Gamal -->
+            <div class="doc-card">
+                <div class="doc-avatar-wrap">
+                    <div class="doc-avatar-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="verify-badge"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h3 class="doc-name">Dr. Mohamed Gamal</h3>
+                <span class="doc-specialty">Consultant of Hematology & Immunology</span>
+                <p class="doc-schedule">Every day from 1 PM to 7 PM</p>
+                <a href="tel:01557117347" class="doc-phone"><i class="fa-solid fa-phone"></i> 01557117347</a>
+                <button class="btn-appointment">Make an Appointment</button>
+            </div>
+
+            <!-- Dr. Mona Ali -->
+            <div class="doc-card">
+                <div class="doc-avatar-wrap">
+                    <div class="doc-avatar-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="verify-badge"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <h3 class="doc-name">Dr. Mona Ali</h3>
+                <span class="doc-specialty">Consultant of Neurology</span>
+                <p class="doc-schedule">Saturday, Tuesday, and Thursday at 12 PM</p>
+                <a href="tel:01102151582" class="doc-phone"><i class="fa-solid fa-phone"></i> 01102151582</a>
+                <button class="btn-appointment">Make an Appointment</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Doctor Messages Panel -->
+    <div class="msg-overlay" id="msgOverlay" onclick="closeMessages(event)">
+        <div class="msg-panel">
+            <div class="msg-panel-header">
+                <h3><i class="fa-solid fa-comment-medical" style="color:#2563eb; margin-right:8px;"></i>Doctor Messages</h3>
+                <button class="msg-close-btn" onclick="toggleMessages(event)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="msg-list">
+                <div class="msg-item">
+                    <div class="msg-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="msg-body">
+                        <div class="msg-doctor">Dr. Sarah Ahmed</div>
+                        <div class="msg-text">Your latest AI analysis results look stable. Please continue your medication as prescribed.</div>
+                        <div class="msg-time">Today, 10:30 AM</div>
+                    </div>
+                    <div class="msg-unread"></div>
+                </div>
+                <div class="msg-item">
+                    <div class="msg-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="msg-body">
+                        <div class="msg-doctor">Dr. Karim Nasser</div>
+                        <div class="msg-text">Reminder: Your follow-up appointment is scheduled for next Monday at 2 PM.</div>
+                        <div class="msg-time">Yesterday, 3:15 PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleMessages(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('msgOverlay').classList.toggle('open');
+        }
+        function closeMessages(e) {
+            if (e.target === document.getElementById('msgOverlay')) {
+                document.getElementById('msgOverlay').classList.remove('open');
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myasthenia Gravis Guide - Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ── Keyframes ── */
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-ring {
+            0%   { transform: scale(1);   opacity: 0.6; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+        @keyframes shimmer-btn {
+            0%   { left: -120%; }
+            60%  { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        /* ── Body & Background ── */
+        body.patient-home-body { 
+            overflow-x: hidden; 
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 50%, #f0f7ff 100%);
+            min-height: 100vh;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            text-align: center;
+            padding-top: 10px;
+            margin-bottom: 20px;
+            animation: floatUp 0.7s ease forwards;
+        }
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #0f172a 30%, #2563eb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0;
+        }
+
+        /* ── Cards ── */
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card.card-link {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.95);
+            border-radius: 24px;
+            padding: 20px 24px;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+            opacity: 0;
+            animation: floatUp 0.8s forwards;
+        }
+        .card.card-link:nth-child(1) { animation-delay: 0.1s; }
+        .card.card-link:nth-child(2) { animation-delay: 0.2s; }
+        .card.card-link:nth-child(3) { animation-delay: 0.3s; }
+
+        .card.card-link:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            border-color: rgba(37,99,235,0.2);
+            background: #fff;
+        }
+        .card.card-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        .card.card-link:hover::after { transform: scaleX(1); }
+
+        /* Icon Wrapper (Badge Style) */
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background: #fff;
+            transition: transform 0.3s ease;
+        }
+        .card.card-link:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .icon-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 24px;
+            background: inherit;
+            opacity: 0.2;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .card.card-link h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0;
+        }
+        .card.card-link p {
+            font-size: 14.5px;
+            color: #64748b;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .card-read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-top: 8px;
+            transition: gap 0.3s;
+        }
+        .card.card-link:hover .card-read-more { gap: 12px; }
+
+        /* Next button */
+        .action-section { text-align: center; margin-top: 8px; }
+        .btn-primary-launch {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white !important;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 14px 48px;
+            border-radius: 50px;
+            border: none;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37,99,235,0.35);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            animation: floatUp 0.7s 0.6s ease forwards;
+            opacity: 0;
+        }
+        .btn-primary-launch::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer-btn 3s infinite;
+        }
+        .btn-primary-launch:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(37,99,235,0.5);
+        }
+
+        @media (max-width: 900px) {
+            .cards-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="patient-home-body">
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="MG Logo" class="custom-logo">
+            <span class="logo-text">Myasthenia Gravis</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Myasthenia Gravis – <span class="fw-normal">Overview</span></h1>
+        </section>
+
+        <!-- 3 Info Cards -->
+        <section class="cards-section">
+            <a href="mg-info.html" class="card card-link">
+                <div class="icon-wrapper" style="background:#e8f0fe; color:#2563eb;">
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+                <h3>What is MG?</h3>
+                <p>A chronic autoimmune disorder affecting the communication between nerves and muscles, causing weakness in voluntary muscles used for movement, facial expressions, and breathing.</p>
+                <span class="card-read-more">Read more <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></span>
+            </a>
+
+            <a href="mg-symptoms.html" class="card card-link">
+                <div class="icon-wrapper" style="background:#fef3c7; color:#d97706;">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <h3>Common Symptoms</h3>
+                <p>Drooping eyelids, blurred or double vision, difficulty speaking, chewing, or swallowing, and muscle weakness that worsens with activity throughout the day.</p>
+                <span class="card-read-more">Read more <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></span>
+            </a>
+
+            <a href="mg-affected.html" class="card card-link">
+                <div class="icon-wrapper" style="background:#dcfce7; color:#16a34a;">
+                    <i class="fa-solid fa-user-group"></i>
+                </div>
+                <h3>Who is Affected?</h3>
+                <p>MG can affect people of all ages, but is more common in women under 40 and men over 60. It is not contagious but requires proper diagnosis and long-term management.</p>
+                <span class="card-read-more">Read more <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></span>
+            </a>
+        </section>
+
+        <!-- Start button -->
+        <div class="action-section">
+            <a href="login.html" class="btn-primary-launch">
+                Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- Doctor Messages Panel -->
+    <div class="msg-overlay" id="msgOverlay" onclick="closeMessages(event)">
+        <div class="msg-panel">
+            <div class="msg-panel-header">
+                <h3><i class="fa-solid fa-comment-medical" style="color:#2563eb; margin-right:8px;"></i>Health Hub</h3>
+                <button class="msg-close-btn" onclick="toggleMessages(event)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="msg-list">
+                <div class="msg-item">
+                    <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="msg-body">
+                        <div class="msg-doctor">Support Bot</div>
+                        <div class="msg-text">Welcome to the Myasthenia Gravis Guide! Start by exploring the sections above to learn more.</div>
+                        <div class="msg-time">Just Now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

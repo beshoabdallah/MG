@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Case List - Myasthenia Gravis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        :root {
+            --primary-blue: #3b82f6;
+            --primary-blue-hover: #2563eb;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dashboard-body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* ── Sticky Premium Header ── */
+        .dashboard-navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 14px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0; z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .custom-logo { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .logo-text { font-size: 19px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+
+        .search-area { position: relative; max-width: 500px; width: 100%; margin: 0 40px; }
+        .search-input {
+            width: 100%; padding: 13px 20px 13px 52px;
+            border-radius: 12px; border: 1.5px solid #e2e8f0;
+            background: rgba(255,255,255,0.7); font-size: 14px; outline: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .search-input:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1); transform: scale(1.01); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 18px; transition: color 0.3s; }
+        .search-input:focus ~ .search-icon { color: var(--primary-blue); }
+
+        .header-actions { display: flex; align-items: center; gap: 24px; }
+        .nav-link { font-size: 18px; color: #64748b; transition: all 0.2s; position: relative; text-decoration: none; }
+        .nav-link:hover { color: var(--primary-blue); transform: translateY(-2px); }
+        .dot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; border: 2px solid #fff; }
+
+        .doc-profile { display: flex; align-items: center; gap: 14px; padding-left: 20px; border-left: 1px solid #e2e8f0; }
+        .doc-meta { text-align: right; }
+        .doc-name { display: block; font-size: 14px; font-weight: 800; color: #1e293b; }
+        .doc-team { display: block; font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+        .doc-avatar-img { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s; cursor: pointer; }
+        .doc-avatar-img:hover { transform: scale(1.1) rotate(5deg); }
+
+        /* ── Main Layout ── */
+        .dashboard-container { padding: 60px 60px; max-width: 1440px; margin: 0 auto; }
+        .page-header { margin-bottom: 40px; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .page-header h1 { font-size: 38px; font-weight: 800; color: #0f172a; letter-spacing: -1px; margin-bottom: 8px; }
+        .page-header p { font-size: 16px; color: #64748b; font-weight: 500; }
+
+        .dashboard-tabs { display: flex; gap: 40px; border-bottom: 2px solid rgba(0,0,0,0.03); margin-bottom: 48px; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .tab-btn {
+            padding: 14px 0; font-size: 15px; font-weight: 700; color: #64748b; border: none; background: none; cursor: pointer;
+            position: relative; transition: all 0.3s; outline: none;
+        }
+        .tab-btn.active { color: var(--primary-blue); }
+        .tab-btn.active::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2.5px;
+            background: var(--primary-blue); box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+        }
+        .tab-btn:hover:not(.active) { color: #1e293b; }
+
+        /* ── Case Grid ── */
+        .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; min-height: 400px; }
+        .case-card {
+            background: var(--glass-bg); border-radius: 32px; padding: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            display: flex; flex-direction: column; gap: 24px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+            position: relative;
+        }
+        .case-card.hidden { display: none; }
+        .case-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 40px 80px rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.2); background: #fff;
+        }
+
+        .card-top { display: flex; justify-content: space-between; align-items: center; }
+        .p-info-wrap { display: flex; gap: 16px; align-items: center; }
+        .p-avatar { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .p-name { font-size: 18px; font-weight: 800; color: #0f172a; margin: 0; }
+        .p-id { font-size: 12px; color: #64748b; font-weight: 600; }
+
+        .status-badge { font-size: 10px; font-weight: 800; padding: 6px 14px; border-radius: 30px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .urgent { background: #fee2e2; color: #ef4444; }
+        .new { background: #dbeafe; color: var(--primary-blue); }
+        .reviewed { background: #d1fae5; color: #10b981; }
+        .closed { background: #f1f5f9; color: #64748b; }
+
+        .diagnosis-pane { background: #f8fafc; padding: 24px; border-radius: 20px; border: 1px solid #f1f5f9; transition: all 0.3s; }
+        .case-card:hover .diagnosis-pane { background: #fff; border-color: #e2e8f0; }
+        .diag-label { font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .diag-title { font-size: 20px; font-weight: 800; color: var(--primary-blue); margin-bottom: 16px; letter-spacing: -0.5px; }
+
+        .prog-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #475569; }
+        .prog-track { height: 8px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+        .prog-fill { height: 100%; background: var(--primary-blue); border-radius: 10px; width: 0; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .btn-note {
+            background: var(--primary-blue); color: #fff !important; width: 100%; padding: 16px; border-radius: 50px;
+            font-weight: 800; font-size: 14px; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); text-decoration: none;
+            box-shadow: 0 8px 20px rgba(59,130,246,0.2);
+        }
+        .btn-note:hover { background: var(--primary-blue-hover); transform: translateY(-3px); box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3); }
+
+        /* ── Modal & Toast ── */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(16px);
+            z-index: 1000; align-items: center; justify-content: center; padding: 24px; animation: fadeIn 0.3s forwards;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-card {
+            background: #fff; width: 100%; max-width: 540px; border-radius: 40px; padding: 48px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.15); animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .modal-card h2 { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 12px; }
+        .modal-card p { color: #64748b; font-size: 15px; margin-bottom: 32px; }
+        .modal-textarea {
+            width: 100%; min-height: 160px; border-radius: 24px; border: 2px solid #f1f5f9; background: #f8fafc;
+            padding: 24px; font-family: inherit; font-size: 15px; outline: none; transition: all 0.3s; resize: none;
+        }
+        .modal-textarea:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 10px 30px rgba(59,130,246,0.06); }
+        .modal-footer { display: flex; gap: 14px; margin-top: 32px; }
+        .m-btn { flex: 1; padding: 16px; border-radius: 60px; font-weight: 800; cursor: pointer; transition: all 0.3s; border: none; }
+        .send-btn { background: var(--primary-blue); color: #fff; box-shadow: 0 10px 25px rgba(59,130,246,0.25); }
+        .send-btn:hover { background: var(--primary-blue-hover); transform: translateY(-3px); }
+        .cancel-btn { background: #f1f5f9; color: #64748b; }
+
+        .toast {
+            position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: #0f172a; color: #fff; padding: 16px 32px; border-radius: 50px;
+            font-weight: 700; font-size: 14px; z-index: 2000; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        /* ── Responsive ── */
+        @media (max-width: 1200px) { .case-grid { grid-template-columns: repeat(2, 1fr); } .dashboard-navbar { padding: 14px 32px; } }
+        @media (max-width: 850px) { .case-grid { grid-template-columns: 1fr; } .dashboard-container { padding: 40px 24px; } .logo-text { display: none; } }
+    </style>
+</head>
+<body class="dashboard-body">
+
+    <header class="dashboard-navbar">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="Logo" class="custom-logo">
+            <span class="logo-text">Myasthenia Gravis</span>
+        </div>
+        
+        <div class="search-area">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="caseSearch" class="search-input" placeholder="Search by patient name, ID, or condition..." onkeyup="filterCases()">
+        </div>
+
+        <div class="header-actions">
+            <a href="#" class="nav-link"><i class="fa-solid fa-bell"></i><span class="dot"></span></a>
+            <a href="settings.html" class="nav-link"><i class="fa-solid fa-gear"></i></a>
+            <div class="doc-profile">
+                <div class="doc-meta">
+                    <span class="doc-name">Dr. Sarah Chen</span>
+                    <span class="doc-team">Neuro Team</span>
+                </div>
+                <img src="https://i.pravatar.cc/150?img=47" alt="Doctor" class="doc-avatar-img">
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="page-header">
+            <h1>Patient Case List</h1>
+            <p>Manage and review AI-prioritized clinical cases</p>
+        </div>
+
+        <nav class="dashboard-tabs">
+            <button class="tab-btn active" onclick="switchTab(this, 'all')">All Cases</button>
+            <button class="tab-btn" onclick="switchTab(this, 'new')">New</button>
+            <button class="tab-btn" onclick="switchTab(this, 'reviewed')">Reviewed</button>
+            <button class="tab-btn" onclick="switchTab(this, 'closed')">Closed</button>
+        </nav>
+
+        <div class="case-grid" id="mainGrid">
+            <!-- Patient cards will be animated by JS on load -->
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="noteModal" onclick="handleModalClick(event)">
+        <div class="modal-card">
+            <h2>Send Clinical Note</h2>
+            <p>You are sending a note to <span id="modalPName" style="color:var(--primary-blue);font-weight:800;"></span></p>
+            <textarea class="modal-textarea" placeholder="Type your clinical findings or instructions..."></textarea>
+            <div class="modal-footer">
+                <button class="m-btn cancel-btn" onclick="closeNote()">Discard</button>
+                <button class="m-btn send-btn" onclick="confirmSend()">Send Medical Note</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Clinical Note Sent Successfully!</div>
+
+    <script>
+        const patients = [
+            { name: 'John Doe', id: '#1024', age: '45, M', status: 'urgent', diag: 'Myasthenia Gravis', score: 94, img: 'https://i.pravatar.cc/150?img=11' },
+            { name: 'Jane Smith', id: '#3045', age: '32, F', status: 'new', diag: 'Multiple Sclerosis', score: 82, img: 'https://i.pravatar.cc/150?img=5' },
+            { name: 'Robert Brown', id: '#5521', age: '58, M', status: 'reviewed', diag: 'Multiple Sclerosis', score: 89, img: 'https://i.pravatar.cc/150?img=33' },
+            { name: 'Emily Davis', id: '#2289', age: '27, F', status: 'urgent', diag: 'Guillain-Barre', score: 97, img: 'https://i.pravatar.cc/150?img=4' },
+            { name: 'Michael Wilson', id: '#9910', age: '50, M', status: 'closed', diag: 'Parkinson\'s', score: 75, img: 'https://i.pravatar.cc/150?img=12' },
+            { name: 'Sarah Miller', id: '#4432', age: '39, F', status: 'reviewed', diag: 'Epilepsy', score: 91, img: 'https://i.pravatar.cc/150?img=22' }
+        ];
+
+        let currentTab = 'all';
+
+        function renderGrid() {
+            const grid = document.getElementById('mainGrid');
+            grid.innerHTML = '';
+            patients.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = `case-card p-case-item`;
+                card.setAttribute('data-status', p.status);
+                card.setAttribute('data-search', `${p.name} ${p.id} ${p.diag}`.toLowerCase());
+                card.style.animationDelay = `${idx * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="card-top">
+                        <div class="p-info-wrap">
+                            <div class="p-avatar"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;"></div>
+                            <div>
+                                <h4 class="p-name">${p.name}</h4>
+                                <span class="p-id">ID: ${p.id} | Age: ${p.age}</span>
+                            </div>
+                        </div>
+                        <span class="status-badge ${p.status}">${p.status.toUpperCase()}</span>
+                    </div>
+                    <div class="diagnosis-pane">
+                        <span class="diag-label">AI Suspected Diagnosis</span>
+                        <h3 class="diag-title">${p.diag}</h3>
+                        <div class="prog-row">
+                            <span>Confidence Score</span>
+                            <span>${p.score}%</span>
+                        </div>
+                        <div class="prog-track"><div class="prog-fill" data-val="${p.score}"></div></div>
+                    </div>
+                    <button class="btn-note" onclick="openNote('${p.name}')"><i class="fa-solid fa-paper-plane"></i> Send Clinical Note</button>
+                `;
+                grid.appendChild(card);
+            });
+            setTimeout(animateBars, 100);
+        }
+
+        function animateBars() {
+            const fills = document.querySelectorAll('.prog-fill');
+            fills.forEach(f => {
+                f.style.width = f.getAttribute('data-val') + '%';
+            });
+        }
+
+        function switchTab(btn, category) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentTab = category;
+            filterCases();
+        }
+
+        function filterCases() {
+            const query = document.getElementById('caseSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.p-case-item');
+            
+            cards.forEach(card => {
+                const status = card.getAttribute('data-status');
+                const searchTxt = card.getAttribute('data-search');
+                
+                const matchesTab = (currentTab === 'all' || status === currentTab);
+                const matchesSearch = searchTxt.includes(query);
+                
+                if (matchesTab && matchesSearch) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function openNote(name) {
+            document.getElementById('modalPName').innerText = name;
+            document.getElementById('noteModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNote() {
+            document.getElementById('noteModal').classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleModalClick(e) {
+            if (e.target.id === 'noteModal') closeNote();
+        }
+
+        function confirmSend() {
+            closeNote();
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Init
+        window.addEventListener('scroll', () => {
+             const header = document.querySelector('.dashboard-navbar');
+             if (window.scrollY > 20) header.style.padding = '10px 60px';
+             else header.style.padding = '14px 60px';
+        });
+
+        renderGrid();
+    </script>
+</body>
+</html>

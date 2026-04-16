@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Myasthenia Gravis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        body.patient-home-body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+        }
+
+        .settings-container {
+            max-width: 900px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+            animation: fadeInSlide 0.6s ease-out forwards;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .page-header h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #0f172a 30%, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        /* Settings Grid Layout */
+        .settings-grid-premium {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .glass-settings-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        .card-title i { color: #2563eb; }
+
+        /* Profile Upload Area */
+        .profile-upload-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+        }
+        .avatar-preview {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 24px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+        .upload-info h4 { font-size: 14px; font-weight: 700; color: #1e293b; }
+        .upload-info p { font-size: 12px; color: #64748b; margin-top: 2px; }
+        
+        .btn-upload-soft {
+            margin-left: auto;
+            background: #fff;
+            border: 1.5px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-upload-soft:hover { background: #f8fafc; border-color: #cbd5e1; transform: translateY(-1px); }
+
+        /* Input Grouping */
+        .form-fields { display: flex; flex-direction: column; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 12px; font-weight: 700; color: #64748b; padding-left: 4px; }
+        
+        .input-premium {
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            font-size: 14px;
+            color: #1e293b;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .input-premium:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+        .btn-save:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(37, 99, 235, 0.35); }
+
+        .btn-update-account {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+        .btn-update-account:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.25); }
+
+        @media (max-width: 800px) {
+            .settings-grid-premium { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="patient-home-body">
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="MG Logo" class="custom-logo">
+            <span class="logo-text">Myasthenia Gravis</span>
+        </div>
+        <nav class="patient-nav-right">
+            <a href="patient-home.html" class="nav-home-link">Home</a>
+            <a href="#" class="nav-bell-btn" onclick="toggleMessages(event)">
+                <i class="fa-solid fa-bell"></i>
+                <span class="bell-dot"></span>
+            </a>
+            <a href="settings.html" class="nav-avatar-btn">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </nav>
+    </header>
+
+    <main class="settings-container">
+        <div class="page-header">
+            <h1>Account Settings</h1>
+        </div>
+
+        <div class="settings-grid-premium">
+            
+            <!-- Profile Settings -->
+            <form class="glass-settings-card" action="patient-home.html" method="GET">
+                <div class="card-title">
+                    <i class="fa-solid fa-user-gear"></i>
+                    Profile Details
+                </div>
+
+                <div class="profile-upload-row">
+                    <div class="avatar-preview">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="upload-info">
+                        <h4>Profile Picture</h4>
+                        <p>PNG or JPG, max 5MB</p>
+                    </div>
+                    <button type="button" class="btn-upload-soft">Upload</button>
+                </div>
+
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label>FULL NAME</label>
+                        <input type="text" class="input-premium" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email" class="input-premium" value="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>PHONE NUMBER</label>
+                        <input type="tel" class="input-premium" value="+1 (555) 000-0000">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save">Save Changes</button>
+            </form>
+
+            <!-- Account Security -->
+            <form class="glass-settings-card" action="patient-home.html" method="GET">
+                <div class="card-title">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Security & Account
+                </div>
+
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label>NEW PASSWORD</label>
+                        <input type="password" class="input-premium" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label>CONFIRM NEW PASSWORD</label>
+                        <input type="password" class="input-premium" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div style="flex: 1; min-height: 48px;"></div> <!-- Spacing -->
+
+                <div class="form-group" style="border-top: 1px solid #f1f5f9; padding-top: 24px;">
+                    <label>LANGUAGE PREFERENCE</label>
+                    <select class="input-premium" style="text-align: left; appearance: none; background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NDc0OGIiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWxpbmUgcG9pbnRzPSI2IDkgMTIgMTUgMTggOSI+PC9wb2x5bGluZT48L3N2Zz4='); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px;">
+                        <option>English (US)</option>
+                        <option>Arabic (العربية)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-update-account">Update Security</button>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- Doctor Messages Panel -->
+    <div class="msg-overlay" id="msgOverlay" onclick="closeMessages(event)">
+        <div class="msg-panel">
+            <div class="msg-panel-header">
+                <h3><i class="fa-solid fa-comment-medical" style="color:#2563eb; margin-right:8px;"></i>Doctor Messages</h3>
+                <button class="msg-close-btn" onclick="toggleMessages(event)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="msg-list">
+                <div class="msg-item">
+                    <div class="msg-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="msg-body">
+                        <div class="msg-doctor">Dr. Sarah Ahmed</div>
+                        <div class="msg-text">Your latest AI analysis results look stable. Please continue your medication as prescribed.</div>
+                        <div class="msg-time">Today, 10:30 AM</div>
+                    </div>
+                    <div class="msg-unread"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

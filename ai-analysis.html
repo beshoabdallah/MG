@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis - Myasthenia Gravis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shimmer-btn {
+            0% { left: -120%; }
+            60% { left: 120%; }
+            100% { left: 120%; }
+        }
+
+        body.patient-home-body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 50%, #f0f7ff 100%);
+            min-height: 100vh;
+        }
+
+        /* Nav specific overrides */
+        .patient-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-logout {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ef4444;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-logout:hover { background: #fee2e2; border-color: #ef4444; }
+
+        .nav-bell-btn, .nav-avatar-btn {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .nav-bell-btn { background: #fff; color: #64748b; border: 1px solid #e2e8f0; }
+        .nav-avatar-btn { background: linear-gradient(135deg, #2563eb, #60a5fa); color: white; }
+
+        /* Container */
+        .analysis-container {
+            max-width: 900px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+            animation: fadeInScale 0.6s ease-out forwards;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #0f172a 30%, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+        .page-header p {
+            color: #64748b;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Form Card */
+        .glass-form-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 48px;
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+        .section-head i { color: #2563eb; font-size: 20px; }
+
+        /* Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            padding-left: 4px;
+        }
+
+        /* Modern Inputs */
+        .input-premium {
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            color: #1e293b;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+            font-family: inherit;
+        }
+        .input-premium:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: #fff;
+        }
+
+        /* Segmented Control Upgrade */
+        .segmented-wrap {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 4px;
+        }
+        .seg-btn {
+            flex: 1;
+            padding: 10px 4px;
+            border: none;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .seg-btn.active {
+            background: #fff;
+            color: #2563eb;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+        .seg-btn:hover:not(.active) { color: #1e293b; background: rgba(255,255,255,0.4); }
+
+        /* Textarea */
+        .textarea-premium {
+            width: 100%;
+            min-height: 110px;
+            padding: 18px;
+            border-radius: 18px;
+            border: 1.5px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            color: #1e293b;
+            outline: none;
+            resize: vertical;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .textarea-premium:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: #fff;
+        }
+
+        /* Submit Button */
+        .btn-analyze {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 18px 60px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-analyze::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer-btn 3s infinite;
+        }
+        .btn-analyze:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 36px rgba(37, 99, 235, 0.5);
+        }
+
+        .secure-note {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .glass-form-card { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body class="patient-home-body">
+
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="MG Logo" class="custom-logo">
+            <span class="logo-text">Myasthenia Gravis</span>
+        </div>
+        <nav class="patient-nav-right">
+            <a href="patient-home.html" class="nav-home-link">Home</a>
+            <a href="#" class="nav-bell-btn" onclick="toggleMessages(event)">
+                <i class="fa-solid fa-bell"></i>
+                <span class="bell-dot"></span>
+            </a>
+            <a href="settings.html" class="nav-avatar-btn">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </nav>
+    </header>
+
+    <main class="analysis-container">
+        <div class="page-header">
+            <h1>AI Diagnosis Analysis</h1>
+            <p>Complete the neurological assessment below. Our advanced AI model will analyze your symptoms and clinical data to provide an early-stage screening.</p>
+        </div>
+
+        <form class="glass-form-card" action="ai-results.html" method="GET">
+            
+            <!-- Patient Stats Section -->
+            <div class="section-head">
+                <i class="fa-solid fa-user-pen"></i>
+                Clinical Profile
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Biological Gender</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn active">Male</button>
+                        <button type="button" class="seg-btn">Female</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Patient Age</label>
+                    <input type="number" class="input-premium" placeholder="e.g. 45" value="45">
+                </div>
+                <div class="form-group">
+                    <label>Duration (Months)</label>
+                    <input type="number" class="input-premium" placeholder="e.g. 6" value="6">
+                </div>
+            </div>
+
+            <!-- Biomarkers -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>MG Antibody Status</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn active">Negative</button>
+                        <button type="button" class="seg-btn">Positive</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Thymus Scan Result</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">Normal</button>
+                        <button type="button" class="seg-btn active">Abnormal</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Overall Fatigue Level</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">Mild</button>
+                        <button type="button" class="seg-btn">Mod</button>
+                        <button type="button" class="seg-btn active">Severe</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Severity Indicators -->
+            <div class="section-head" style="margin-top: 20px;">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Symptom Severity
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Ocular (Eye) Severity</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">None</button>
+                        <button type="button" class="seg-btn active">Mild</button>
+                        <button type="button" class="seg-btn">Mod</button>
+                        <button type="button" class="seg-btn">Sev</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Bulbar (Speech) Status</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">Normal</button>
+                        <button type="button" class="seg-btn active">Mild</button>
+                        <button type="button" class="seg-btn">Severe</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Swallowing difficulty</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">None</button>
+                        <button type="button" class="seg-btn active">Mild</button>
+                        <button type="button" class="seg-btn">Severe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Improve with rest?</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">No</button>
+                        <button type="button" class="seg-btn active">Yes</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Reflex Weakness?</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">No</button>
+                        <button type="button" class="seg-btn active">Yes</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Fatigue after activity?</label>
+                    <div class="segmented-wrap">
+                        <button type="button" class="seg-btn">No</button>
+                        <button type="button" class="seg-btn active">Yes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="section-head" style="margin-top: 20px;">
+                <i class="fa-solid fa-notes-medical"></i>
+                Patient Observations
+            </div>
+            <textarea class="textarea-premium" placeholder="Please describe any other symptoms you are experiencing (e.g. double vision, difficulty walking, respiratory changes)..."></textarea>
+
+            <!-- Actions -->
+            <div style="text-align: center; margin-top: 48px;">
+                <button type="submit" class="btn-analyze">
+                    <i class="fa-solid fa-microchip"></i> Start AI Analysis
+                </button>
+                <div class="secure-note">
+                    <i class="fa-solid fa-lock"></i>
+                    Clinical data is encrypted and HIPAA compliant
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Doctor Messages Panel -->
+    <div class="msg-overlay" id="msgOverlay" onclick="closeMessages(event)">
+        <div class="msg-panel">
+            <div class="msg-panel-header">
+                <h3><i class="fa-solid fa-comment-medical" style="color:#2563eb; margin-right:8px;"></i>Doctor Messages</h3>
+                <button class="msg-close-btn" onclick="toggleMessages(event)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="msg-list">
+                <div class="msg-item">
+                    <div class="msg-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="msg-body">
+                        <div class="msg-doctor">Dr. Sarah Ahmed</div>
+                        <div class="msg-text">Please complete this analysis form carefully so I can review your case.</div>
+                        <div class="msg-time">Today, 9:00 AM</div>
+                    </div>
+                    <div class="msg-unread"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Interactivity for segmented controls
+        document.querySelectorAll('.segmented-wrap').forEach(wrap => {
+            const btns = wrap.querySelectorAll('.seg-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

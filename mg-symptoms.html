@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptoms Guide - Myasthenia Gravis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .premium-symptoms-wrapper {
+            max-width: 1200px;
+            margin: 20px auto 60px;
+            padding: 0 20px;
+        }
+        .symptoms-hero-premium { text-align: center; margin-bottom: 32px; }
+        .symptoms-hero-premium h1 {
+            font-size: 42px; font-weight: 800;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .symptoms-rich-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .symptom-card-rich {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            border-radius: 32px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: floatIn 0.8s forwards;
+            opacity: 0;
+            position: relative;
+        }
+        .symptom-card-rich:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(37, 99, 235, 0.1);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .s-icon-box {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .s-eye { background: #fee2e2; color: #ef4444; }
+        .s-voice { background: #fef3c7; color: #d97706; }
+        .s-move { background: #f0fdf4; color: #16a34a; }
+        .s-breath { background: #e0f2fe; color: #0284c7; }
+
+        .severity-tag {
+            position: absolute; top: 35px; right: 35px;
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tag-common { background: rgba(37, 99, 235, 0.1); color: #2563eb; }
+        .tag-severe { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        .symptom-card-rich h3 { font-size: 21px; font-weight: 800; color: #1e293b; margin-bottom: 12px; }
+        .symptom-card-rich p { font-size: 14.5px; color: #64748b; line-height: 1.6; margin-bottom: 20px; }
+
+        .detail-checklist-rich {
+            list-style: none; padding: 0; margin: 0;
+            display: grid; gap: 10px;
+        }
+        .detail-checklist-rich li {
+            padding: 10px 14px; background: #f8fafc; border-radius: 12px;
+            font-size: 13.5px; font-weight: 600; color: #475569;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .premium-nav-bar { margin-top: 40px; display: flex; justify-content: center; gap: 20px; }
+        .btn-premium-nav {
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 14px 40px; border-radius: 50px;
+            font-weight: 700; font-size: 15px; text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-nav-prev { background: #fff; color: #475569; border: 1px solid #e2e8f0; }
+        .btn-nav-next { background: #2563eb; color: #fff !important; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3); }
+
+        @media (max-width: 850px) {
+            .symptoms-rich-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="patient-home-body">
+    <header class="navbar">
+        <div class="logo-area">
+            <img src="logo.jpg" alt="MG Logo" class="custom-logo">
+            <span class="logo-text">Myasthenia Gravis</span>
+        </div>
+    </header>
+
+    <main class="premium-symptoms-wrapper">
+        <div class="symptoms-hero-premium">
+            <h1>Common Symptoms Checklist</h1>
+            <p style="color: #64748b; font-size: 16px;">Early identification and clinical indicators</p>
+        </div>
+
+        <div class="symptoms-rich-grid">
+            <!-- Eye -->
+            <div class="symptom-card-rich" style="animation-delay: 0.1s;">
+                <span class="severity-tag tag-common">Most Common</span>
+                <div class="s-icon-box s-eye"><i class="fa-solid fa-eye"></i></div>
+                <h3>Ocular Weakness</h3>
+                <p>The first signs usually appear in the small muscles that control eyes and eyelid movements.</p>
+                <ul class="detail-checklist-rich">
+                    <li><i class="fa-solid fa-check" style="color:#ef4444;"></i> Drooping eyelids (Ptosis)</li>
+                    <li><i class="fa-solid fa-check" style="color:#ef4444;"></i> Double vision (Diplopia)</li>
+                </ul>
+            </div>
+
+            <!-- Voice -->
+            <div class="symptom-card-rich" style="animation-delay: 0.2s;">
+                <span class="severity-tag tag-common">Common</span>
+                <div class="s-icon-box s-voice"><i class="fa-solid fa-microphone-slash"></i></div>
+                <h3>Bulbar Symptoms</h3>
+                <p>Affects the face and throat, making daily interactions and meals more challenging.</p>
+                <ul class="detail-checklist-rich">
+                    <li><i class="fa-solid fa-check" style="color:#d97706;"></i> Nasal or weak speaking voice</li>
+                    <li><i class="fa-solid fa-check" style="color:#d97706;"></i> Difficulty chewing or swallowing</li>
+                </ul>
+            </div>
+
+            <!-- Limbs -->
+            <div class="symptom-card-rich" style="animation-delay: 0.3s;">
+                <span class="severity-tag tag-common">Common</span>
+                <div class="s-icon-box s-move"><i class="fa-solid fa-person-walking"></i></div>
+                <h3>Limb Fatigue</h3>
+                <p>Muscle weakness in arms and legs that varies throughout the day based on exertion.</p>
+                <ul class="detail-checklist-rich">
+                    <li><i class="fa-solid fa-check" style="color:#16a34a;"></i> Difficulty lifting objects/arms</li>
+                    <li><i class="fa-solid fa-check" style="color:#16a34a;"></i> Neck fatigue or unsteady walk</li>
+                </ul>
+            </div>
+
+            <!-- Breathing -->
+            <div class="symptom-card-rich" style="animation-delay: 0.4s;">
+                <span class="severity-tag tag-severe">Higher Priority</span>
+                <div class="s-icon-box s-breath"><i class="fa-solid fa-lungs"></i></div>
+                <h3>Respiratory Impact</h3>
+                <p>Occurs when the muscles responsible for breathing become fatigued or weak.</p>
+                <ul class="detail-checklist-rich">
+                    <li><i class="fa-solid fa-check" style="color:#0284c7;"></i> Shortness of breath on exertion</li>
+                    <li><i class="fa-solid fa-check" style="color:#0284c7;"></i> Shallow breathing during fatigue</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="premium-nav-bar">
+            <a href="mg-info.html" class="btn-premium-nav btn-nav-prev">
+                <i class="fa-solid fa-book"></i> About MG
+            </a>
+            <a href="mg-affected.html" class="btn-premium-nav btn-nav-next">
+                Who is Affected <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </main>
+
+    <!-- Doctor Messages Panel -->
+    <div class="msg-overlay" id="msgOverlay" onclick="closeMessages(event)">
+        <div class="msg-panel">
+            <div class="msg-panel-header">
+                <h3><i class="fa-solid fa-comment-medical" style="color:#2563eb; margin-right:8px;"></i>Health Hub</h3>
+                <button class="msg-close-btn" onclick="toggleMessages(event)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="msg-list">
+                <div class="msg-item">
+                    <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="msg-body">
+                        <div class="msg-doctor">Support Bot</div>
+                        <div class="msg-text">Check your symptoms carefully and maintain an activity log to discuss with your specialist.</div>
+                        <div class="msg-time">Just Now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
